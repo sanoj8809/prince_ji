@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(120deg, #ff0844, #ff5f6d, #000000);
+      background-size: 400% 400%;
+      animation: bgMove 10s ease infinite;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .page {
+      display: none;
+      text-align: center;
+      width: 100%;
+      max-width: 900px;
+      padding: 20px;
+      animation: fadeIn 1s ease;
+    }
+    .page.active { display: block; }
+    h1 { font-size: 3rem; margin-bottom: 20px; }
+    button {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    button:hover { transform: scale(1.1); box-shadow: 0 0 20px red; }
+    #yesBtn { background: linear-gradient(45deg, red, hotpink); color: white; }
+    #noBtn { background: black; color: white; position: absolute; }
+    .box-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 40px auto 0;
+      max-width: 700px;
+      padding: 0 20px;
+    }
+    .box {
+      padding: 20px;
+      background: linear-gradient(135deg, crimson, darkred);
+      border-radius: 20px;
+      font-size: 1.1rem;
+      opacity: 0;
+      animation: showBox 1s forwards;
+    }
+    .box:nth-child(1) { animation-delay: 0.5s; }
+    .box:nth-child(2) { animation-delay: 1.5s; }
+    .box:nth-child(3) { animation-delay: 2.5s; }
+    .box:nth-child(4) { animation-delay: 3.5s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes showBox { to { opacity: 1; } }
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+      100% { transform: translateY(0); }
+    }
+    .controls { margin-top: 20px; }
+    .photo {
+      margin-top: 25px;
+      display: none;
+    }
+    .photo img {
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px pink;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h1>Shivani ❤️<br>Will You Be My Valentine?</h1>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h1>Prince ❤️ Shivani</h1>
+    <div class="controls">
+      <button id="musicBtn">▶ Start Music</button>
+      <button id="lightBtn">💡 Light On</button>
+    </div>
+    <div class="photo" id="photoBox">
+      <img src="siwani.jpg" alt="Siwani Photo">
+    </div>
+    <div class="box-container">
+      <div class="box">Shivani, you are the reason Prince's smile feels complete.</div>
+      <div class="box">Every heartbeat of Prince whispers Shivani's name.</div>
+      <div class="box">Prince's life feels more beautiful with Shivani in it.</div>
+      <div class="box">Prince promises to cherish Shivani forever. 🌹<br>📞 8809720988</div>
+    </div>
+  </div>
+
+  <!-- Roses -->
+  <div class="rose" style="top:10%; left:10%">🌹</div>
+  <div class="rose" style="top:70%; left:20%">🎈</div>
+  <div class="rose" style="top:20%; left:80%">🌹</div>
+  <div class="rose" style="top:60%; left:75%">🎈</div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const musicBtn = document.getElementById('musicBtn');
+    const lightBtn = document.getElementById('lightBtn');
+    const photoBox = document.getElementById('photoBox');
+
+    const audio = new Audio('music.mp3');
+
+    yesBtn.addEventListener('click', () => {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    musicBtn.addEventListener('click', () => {
+      audio.play();
+      musicBtn.innerText = '🎵 Music Playing';
+    });
+
+    lightBtn.addEventListener('click', () => {
+      photoBox.style.display = 'block';
+      document.body.style.background = 'radial-gradient(circle, #ff9a9e, #000)';
+    });
+  </script>
+
+</body>
+</html>
